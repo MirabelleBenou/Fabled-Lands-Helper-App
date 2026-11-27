@@ -3,6 +3,19 @@
 *Une entrée par version, la plus récente en tête ; sous chaque entrée, les fichiers touchés, en sous-puces à deux
 espaces de retrait.*
 
+## v1.1 — 2026-11-27
+
+- Les pré-tirés prennent leur portrait et leur histoire, reproduits avec l'autorisation de l'éditeur : la miniature du portrait sur chaque carte de la création, le portrait et l'histoire du personnage choisi sous le bouton « Créer », et un bloc « Portrait et histoire » dans les Statistiques d'un personnage créé depuis un pré-tiré. La page « Droits et sources » et le README le disent.
+  - `js/fiches.js` : fichier neuf, l'histoire et la proportion du portrait de chacun des neuf pré-tirés
+  - `portraits/` : dossier neuf, neuf portraits WebP
+  - `js/feuille.js` : miniature sur les cartes, portrait et histoire sous le formulaire de création, bloc « Portrait et histoire » des Statistiques
+  - `css/app.css` : bloc ajouté en fin de feuille (carte, plaque du portrait, récit)
+  - `i18n/fr.json`, `i18n/en.json` : deux textes changés (source des pré-tirés, page « Droits et sources »), trois clés neuves
+  - `js/precache.js` : `js/fiches.js` et les neuf portraits entrent dans la liste hors ligne
+  - `js/version.js` : `v1.1`
+  - `tests/pretires.test.js` : trois tests neufs
+  - `README.md` : la présentation des pré-tirés, les droits, la licence et l'anglais mis à jour
+
 ## v1.0 — 2026-11-12
 
 - La première version publique : le code passe sous licence libre GNU AGPL 3.0 ou ultérieure (fichier `LICENSE`), la page « Droits et sources » le dit et donne le lien vers le code source, et le README présente l'application, captures d'écran à l'appui.

@@ -822,3 +822,41 @@ input:disabled, .bouton:disabled { opacity: .5; cursor: default; }
 .vignette[data-rubrique="combats"] { --vignette: url(../ornements/vignettes.svg#combats); }
 .vignette[data-rubrique="codes"] { --vignette: url(../ornements/vignettes.svg#codes); }
 .vignette[data-rubrique="biens"] { --vignette: url(../ornements/vignettes.svg#biens); }
+
+/* Lot v1.1 — les fiches publiées des pré-tirés : le portrait, une gravure en masque (portraits/<id>.webp, l'encre
+   opaque, le papier transparent) posée sur une plaque claire encadrée, la même le jour et à la chandelle ; l'histoire à
+   côté. Le portrait porte sa proportion dans --ratio et son image dans --portrait. */
+.pretire { display: grid; grid-template-columns: minmax(0, 1fr) 72px; gap: 0 14px; align-items: start; }
+.carte-texte { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.portrait {
+  display: block;
+  position: relative;
+  aspect-ratio: var(--ratio);
+  background: #efe4c8;
+  border: 1px solid var(--filet);
+}
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: #2a1d12;
+  -webkit-mask: var(--portrait) center / contain no-repeat;
+  mask: var(--portrait) center / contain no-repeat;
+}
+.portrait-mini { width: 72px; }
+.portrait-mini::before { inset: 3px; }
+.portrait-grand {
+  float: left;
+  width: 170px;
+  margin: 4px 22px 10px 0;
+  box-shadow: inset 0 0 0 4px #efe4c8, inset 0 0 0 5px rgba(58, 41, 24, .35);
+}
+.recit { display: flow-root; margin: 18px 0 8px; }
+.recit-creation { margin-bottom: 22px; padding-bottom: 14px; border-bottom: 1px dashed var(--filet); }
+.recit-texte p { margin: 0 0 10px; }
+.recit-source { clear: both; margin: 0; font-style: italic; }
+@media (max-width: 520px) {
+  .pretire { grid-template-columns: minmax(0, 1fr) 60px; }
+  .portrait-mini { width: 60px; }
+  .portrait-grand { width: 120px; margin-right: 16px; }
+}

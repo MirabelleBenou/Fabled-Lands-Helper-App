@@ -80,7 +80,7 @@
   "abr.exploration": "Exp",
   "abr.adresse": "Adr",
   "pretire.exclusif": "Exclusif édition française",
-  "pretire.source": "Les personnages pré-tirés des livres 1 et 2, publiés par Alkonost. Leur portrait et leur histoire sont sur la page de l'éditeur.",
+  "pretire.source": "Les personnages pré-tirés des livres 1 et 2, publiés par Alkonost, avec leur portrait et leur histoire.",
   "pretire.lire_toutes": "Voir les fiches chez Alkonost",
   "pretire.lire_fiche": "Lire la fiche chez Alkonost",
   "feuille.rubriques": "Rubriques de la feuille",
@@ -137,7 +137,7 @@
   "feuille.base_plus": "Monter la base",
   "feuille.bourse_moins": "Retirer une charde",
   "feuille.bourse_plus": "Ajouter une charde",
-  "apropos.pretires": "Les personnages pré-tirés reprennent les chiffres et les possessions de départ des fiches publiées par Alkonost pour les livres 1 et 2 : six personnages de Dave Morris et Jamie Thomson, et trois créés pour l'édition française. Leur portrait et leur histoire restent sur la page de l'éditeur. Tous les droits sur ces personnages restent à leurs auteurs et à l'éditeur.",
+  "apropos.pretires": "Les personnages pré-tirés reprennent les fiches publiées par Alkonost pour les livres 1 et 2 — chiffres, possessions, portrait et histoire : six personnages de Dave Morris et Jamie Thomson, et trois créés pour l'édition française. Les portraits et les histoires sont reproduits avec l'aimable autorisation d'Alkonost, pour un usage gratuit et sans revenu ; ils ne sont pas couverts par la licence du code. Tous les droits sur ces personnages restent à leurs auteurs et à l'éditeur.",
   "feuille.bourse_insuffisante": "La bourse ne contient que {n} chardes.",
   "feuille.etiquette": "{libelle} :",
   "pretire.consigne": "Touchez un personnage pour le choisir ; son nom et le bouton « Créer » apparaîtront ici.",
@@ -249,5 +249,8 @@
   "biens.cargaison_pleine": "La cale est pleine : retirez une unité pour en charger une autre.",
   "biens.navire_retirer": "Retirer le navire",
   "apropos.licence": "Le code de Fabled Lands Helper est un logiciel libre, sous licence GNU AGPL 3.0 ou toute version ultérieure : chacun peut le lire, le reprendre et le modifier, à condition que sa version reste libre et garde les mentions d'auteur. Cette licence ne couvre ni les listes du livret ni les personnages pré-tirés, dont les droits restent à leurs auteurs et à l'éditeur, ni les polices, qui gardent la leur.",
-  "apropos.code": "Voir le code source"
+  "apropos.code": "Voir le code source",
+  "pretire.fiche_titre": "Portrait et histoire",
+  "pretire.fiche_source": "Portrait et histoire publiés par Alkonost, reproduits avec son autorisation.",
+  "pretire.portrait_de": "Portrait de {nom}"
 }

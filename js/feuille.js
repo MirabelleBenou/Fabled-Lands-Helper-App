@@ -13,6 +13,7 @@
 // sous les possessions transportées, les possessions stockées. L'écran ne calcule rien. Après un toucher, le focus
 // revient à l'élément touché (son rang parmi ceux du même data-test).
 import { barreDes } from './des.js';
+import { FICHES } from './fiches.js';
 import { t } from './i18n.js';
 import { LIENS } from './liens.js';
 import { LIVRETS, lignesDeSection } from './livret.js';
@@ -160,12 +161,36 @@ function cartePretire(pretire, choisi) {
   if (choisi) proprietes['aria-current'] = 'true';
   const mini = el('span', { classe: 'mini' }, ...COMPETENCES.map((code) => el('span', {},
     el('abbr', { title: NOM_COMPETENCE[code](), texte: ABR_COMPETENCE[code]() }), ` ${pretire.competences[code]}`)));
-  const carte = el('a', proprietes,
+  // Lot v1.1 — le texte de la carte dans un conteneur, la miniature du portrait à sa droite.
+  const texte = el('span', { classe: 'carte-texte' },
     el('span', { classe: 'nom', texte: pretire.nom }),
     el('span', { classe: 'ligne', texte: ligneProfession(pretire) }),
     mini);
-  if (pretire.exclusif) carte.append(el('span', { classe: 'puce', texte: t('pretire.exclusif') }));
+  if (pretire.exclusif) texte.append(el('span', { classe: 'puce', texte: t('pretire.exclusif') }));
+  const carte = el('a', proprietes, texte, portraitPretire(pretire.id, false, pretire.nom));
   return el('li', {}, carte);
+}
+
+// Lot v1.1 — le portrait d'un pré-tiré : un span vide, l'image et sa proportion passent par des propriétés de style.
+function portraitPretire(id, grand, nom) {
+  const portrait = el('span', { classe: grand ? 'portrait portrait-grand' : 'portrait portrait-mini' });
+  portrait.style.setProperty('--portrait', `url(../portraits/${id}.webp)`);
+  portrait.style.setProperty('--ratio', FICHES[id].ratio);
+  if (grand) {
+    portrait.setAttribute('role', 'img');
+    portrait.setAttribute('aria-label', t('pretire.portrait_de', { nom }));
+  } else {
+    portrait.setAttribute('aria-hidden', 'true');
+  }
+  return portrait;
+}
+
+// Lot v1.1 — le récit d'un pré-tiré : son grand portrait, puis son histoire en français (un <p> par paragraphe).
+function recitPretire(id, nom, proprietes, ...apres) {
+  return el('div', proprietes,
+    portraitPretire(id, true, nom),
+    el('div', { classe: 'recit-texte', lang: 'fr' }, ...FICHES[id].paragraphes.map((texte) => el('p', { texte }))),
+    ...apres);
 }
 
 function modePretire(contexte, idChoisi) {
@@ -177,6 +202,8 @@ function modePretire(contexte, idChoisi) {
     const formulaire = el('form', { novalidate: '' }, champ.bloc, actionsCreation());
     surCreation(contexte, formulaire, champ, (nom) => personnagePretire(choisi, nom));
     noeuds.push(formulaire);
+    // Lot v1.1 — juste sous le formulaire : le portrait et l'histoire du personnage choisi.
+    noeuds.push(recitPretire(choisi.id, choisi.nom, { classe: 'recit recit-creation', test: 'recit-creation' }));
   } else {
     noeuds.push(el('p', { classe: 'legende', test: 'consigne-pretire', texte: t('pretire.consigne') }));
   }
@@ -492,12 +519,22 @@ function piedFiche(contexte, p) {
   return el('div', { classe: 'actions pied-fiche' }, lienRetour(), supprimer);
 }
 
+// Lot v1.1 — « Portrait et histoire » : la fiche publiée du pré-tiré d'origine, en lecture seule ; rien pour une saisie libre ou un ancien personnage.
+function blocFichePubliee(p) {
+  if (p.pretire === null || p.pretire === undefined || !FICHES[p.pretire]) return [];
+  return [el('section', { classe: 'bloc', test: 'fiche-publiee' },
+    el('h2', { classe: 'rubrique', texte: t('pretire.fiche_titre') }),
+    recitPretire(p.pretire, p.nom, { classe: 'recit', test: 'recit-fiche' },
+      el('p', { classe: 'legende recit-source', texte: t('pretire.fiche_source') })))];
+}
+
 function rubriqueStatistiques(contexte, p, base, deplie) {
   return [
     ...blocEndurance(contexte, p, base, deplie),
     el('h2', { classe: 'rubrique', texte: t('feuille.competences') }),
     el('ul', { classe: 'stats' }, ...[...COMPETENCES, 'defense'].map((cible) => ligneStat(contexte, p, base, deplie, cible))),
     blocTitres(contexte, p),
+    ...blocFichePubliee(p),
     blocHistoire(contexte, p),
     piedFiche(contexte, p),
   ];

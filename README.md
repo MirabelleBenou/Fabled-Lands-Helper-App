@@ -34,8 +34,9 @@ pas.
 ### Une feuille d'aventure qui tient les comptes
 
 Créez votre personnage à partir de l'un des **neuf pré-tirés** des livres 1 et 2 (les six d'origine et les trois créés
-pour l'édition française), ou en **saisie libre**. La fiche reprend les rubriques du livret d'aventure : Endurance,
-les six compétences, Défense, titres et honneurs, cultes et bénédictions, chardes, possessions…
+pour l'édition française), chacun avec **son portrait et son histoire**, ou en **saisie libre**. La fiche reprend les
+rubriques du livret d'aventure : Endurance, les six compétences, Défense, titres et honneurs, cultes et bénédictions,
+chardes, possessions…
 
 Les **totaux se calculent seuls** : un objet porte son bonus (« +1 Lance de qualité », « −1 Cicatrice au visage »), et
 seul le meilleur bonus d'objet compte pour chaque compétence. La Défense suit le niveau, le Combat et l'armure.
@@ -91,8 +92,8 @@ votre appareil. L'application parle **français** et **anglais**, et s'adapte à
 
 ## Ce qu'elle ne fait pas
 
-- **Elle ne remplace pas le livre** : aucun texte de section, aucune carte, aucune illustration des livres. Il vous
-  faut le livre pour jouer.
+- **Elle ne remplace pas le livre** : aucun texte de section, aucune carte, aucune illustration des livres (les portraits
+  des pré-tirés sont reproduits avec l'autorisation d'Alkonost). Il vous faut le livre pour jouer.
 - **Elle ne joue pas à votre place** : elle lance les dés et tient les totaux de la feuille, mais c'est vous qui lisez
   le résultat, résolvez le jet ou le combat et reportez ce que le livre vous dit.
 - **Elle n'envoie rien sur Internet** : ni compte, ni serveur, ni publicité, ni mesure d'audience.
@@ -156,6 +157,7 @@ Une sauvegarde faite avec une version ancienne de l'application se relit toujour
 | `css/` | la feuille de style (ambiances Jour et Chandelle) |
 | `i18n/` | les textes, en français et en anglais |
 | `fonts/`, `icons/`, `ornements/` | les polices, les icônes, les ornements et illustrations |
+| `portraits/` | les portraits des pré-tirés |
 | `tests/` | les tests du moteur |
 
 **L'essayer chez soi** : les modules JavaScript ne s'ouvrent pas depuis un fichier local ; servez le dossier par un
@@ -173,9 +175,9 @@ L'historique des versions est au [`CHANGELOG.md`](CHANGELOG.md).
   non officiel**, sans lien avec les auteurs ni l'éditeur.
 - Les **libellés de la feuille d'aventure**, la **liste des codes** et celle des **cases de section** suivent le
   livret d'aventure de l'édition française, en téléchargement libre sur le site d'Alkonost.
-- Les **personnages pré-tirés** reprennent les chiffres et les possessions de départ des fiches publiées par Alkonost
-  pour les livres 1 et 2 ; leur portrait et leur histoire sont sur la page de l'éditeur, à laquelle l'application
-  renvoie.
+- Les **personnages pré-tirés** reprennent les fiches publiées par Alkonost pour les livres 1 et 2 : chiffres et
+  possessions de départ, portrait et histoire. Les **portraits et les histoires** sont reproduits avec l'aimable
+  autorisation d'Alkonost, pour un usage gratuit et sans revenu.
 - Tous les droits sur ces contenus restent à leurs auteurs et à l'éditeur.
 - **Polices** : IM Fell English SC (Igino Marini) et Alegreya (Huerta Tipográfica), sous SIL Open Font License 1.1 —
   leurs licences sont dans `fonts/`.
@@ -193,8 +195,8 @@ En clair : chacun peut lire ce code, le reprendre, le modifier et le redistribue
 libre**, sous la même licence, **garde les mentions d'auteur**, et que son code source soit proposé à ceux qui
 l'utilisent — y compris quand elle est servie en ligne.
 
-La licence couvre **le code seulement** : ni les listes du livret, ni les personnages pré-tirés (dont les droits
-restent à leurs auteurs et à l'éditeur), ni les polices (qui gardent leur licence OFL).
+La licence couvre **le code seulement** : ni les listes du livret, ni les personnages pré-tirés, leurs portraits et
+leurs histoires (dont les droits restent à leurs auteurs et à l'éditeur), ni les polices (qui gardent leur licence OFL).
 
 Copyright © 2026 MirabelleBenou.
 
@@ -208,8 +210,9 @@ section, path taken, quests, notes), combats, codewords and tick-box sections, a
 ship and cargo). It speaks **French and English**, has a **day** and a **candlelight** theme, works **offline** once
 installed, and keeps your characters **on your device** — export, import or share a save file to move them.
 
-It accompanies the printed book and does not replace it: no section text, maps or illustrations from the books. It is
-a **free, unofficial fan tool**. *Fabled Lands* is a series by Dave Morris and Jamie Thomson; the French edition is
+It accompanies the printed book and does not replace it: no section text, maps or illustrations from the books (the
+pre-generated characters' portraits and stories are reproduced by kind permission of Alkonost). It is a **free,
+unofficial fan tool**. *Fabled Lands* is a series by Dave Morris and Jamie Thomson; the French edition is
 published by Alkonost.
 
 **Open the app: <https://mirabellebenou.github.io/Fabled-Lands-Helper-App/>** — then use your browser's *Install app*

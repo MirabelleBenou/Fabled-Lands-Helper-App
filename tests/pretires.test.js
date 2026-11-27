@@ -1,11 +1,14 @@
 // Lot v0.3 — tests des pré-tirés (js/pretires.js) et des liens déclarés (js/liens.js).
 // Lot v0.4 — les possessions des pré-tirés sont des objets ; le Gilet en cuir et la Boussole portent leur bonus.
+// Lot v1.1 — les fiches publiées (js/fiches.js) et leur place dans la liste hors ligne.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { PRETIRES, personnagePretire, pretireParId } from '../js/pretires.js';
 import { COMPETENCES, defense, totalCompetence } from '../js/regles.js';
 import { construireExport, lire } from '../js/sauvegarde.js';
 import { LIENS } from '../js/liens.js';
+import { FICHES } from '../js/fiches.js';
+import { PRECACHE } from '../js/precache.js';
 
 const MAINTENANT = new Date('2026-10-24T10:00:00.000Z');
 const fabrique = (p) => personnagePretire(p, p.nom, MAINTENANT, `id-${p.id}`);
@@ -120,4 +123,28 @@ test('les Défenses publiées et l\'Exploration de Tjell, par les objets', () =>
   const liana = fabrique(pretireParId('liana'));
   liana.possessions = liana.possessions.filter((o) => o.texte !== 'Gilet en cuir');
   assert.equal(defense(liana), 6);
+});
+
+// Lot v1.1 — une fiche publiée par pré-tiré, dans le même ordre ; ratio entier / entier ; paragraphes propres.
+test('FICHES : les clés sont les identifiants de PRETIRES, avec ratio et paragraphes bien formés', () => {
+  assert.deepEqual(Object.keys(FICHES), PRETIRES.map((p) => p.id));
+  for (const [id, fiche] of Object.entries(FICHES)) {
+    assert.match(fiche.ratio, /^\d+ \/ \d+$/, id);
+    assert.ok(fiche.paragraphes.length === 1 || fiche.paragraphes.length === 2, id);
+    for (const texte of fiche.paragraphes) {
+      assert.ok(texte.length > 0, id);
+      assert.equal(texte, texte.trim(), id);
+    }
+  }
+});
+
+// Lot v1.1 — Tjell a deux paragraphes, les huit autres un seul.
+test('FICHES : Tjell a deux paragraphes, les autres un', () => {
+  for (const [id, fiche] of Object.entries(FICHES)) assert.equal(fiche.paragraphes.length, id === 'tjell' ? 2 : 1, id);
+});
+
+// Lot v1.1 — la liste hors ligne couvre le module des fiches et les neuf portraits.
+test('PRECACHE : js/fiches.js et un portrait par pré-tiré', () => {
+  assert.ok(PRECACHE.includes('js/fiches.js'));
+  for (const p of PRETIRES) assert.ok(PRECACHE.includes(`portraits/${p.id}.webp`), p.id);
 });
