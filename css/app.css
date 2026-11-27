@@ -533,10 +533,6 @@ input:disabled, .bouton:disabled { opacity: .5; cursor: default; }
 .des-actions .lien { background: none; border: 0; padding: 0 4px; font: inherit; font-size: 17px; cursor: pointer; }
 
 /* Lot v0.6 — le journal : les rubriques Aventure et Combats, la case à cocher. */
-@media (max-width: 520px) {
-  .rubriques-fiche { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 0 12px; }
-  .rubriques-fiche a { justify-content: center; }
-}
 .lien-danger { color: var(--echec); }
 
 /* La case à cocher, dessinée à l'encre. */
@@ -707,10 +703,6 @@ input:disabled, .bouton:disabled { opacity: .5; cursor: default; }
 .champs-navire { grid-template-columns: minmax(0, 1fr) 7em; }
 .champs-lieu label, .champs-navire label { display: grid; gap: 2px; min-width: 0; }
 .champs-lieu .legende, .champs-navire .legende { font-size: 14px; }
-@media (max-width: 520px) {
-  .rubriques-fiche { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 0 16px; }
-  .rubriques-fiche a { font-size: 17px; }
-}
 
 /* Lot v0.8.2 — le compte d'une rubrique (« 7 / 12 ») ne se coupe jamais ; au téléphone, le bouton-dé est plus petit
    (44 px) et rentré dans le coin, pour recouvrir moins de la page. */
@@ -859,4 +851,77 @@ input:disabled, .bouton:disabled { opacity: .5; cursor: default; }
   .pretire { grid-template-columns: minmax(0, 1fr) 60px; }
   .portrait-mini { width: 60px; }
   .portrait-grand { width: 120px; margin-right: 16px; }
+}
+
+/* Lot v1.2 — la barre des rubriques : les sept rubriques de la fiche, fixées en bas de l'écran, sur une seule ligne à
+   toutes les largeurs ; la vignette de la rubrique au-dessus d'un libellé court ; la rubrique ouverte encadrée. Le
+   bouton-dé et le dernier jet remontent au-dessus d'elle ; la marge des dés grandit de sa hauteur. */
+:root { --haut-barre: 64px; }
+.rubriques-fiche {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 6;
+  max-width: 860px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  padding: 4px max(4px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(4px, env(safe-area-inset-left, 0px));
+  background: var(--page);
+  border-top: 1px solid var(--filet);
+  box-shadow: 0 -8px 18px -12px var(--ombre);
+}
+.rubriques-fiche a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  min-height: 55px;
+  padding: 4px 1px 3px;
+  color: var(--encre-douce);
+  text-decoration: none;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+}
+.rubriques-fiche a[aria-current="page"] { color: var(--encre); border-color: var(--accent); }
+.rubriques-fiche a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.rubriques-fiche .icone {
+  --vignette: url(../ornements/vignettes.svg#statistiques);
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  -webkit-mask: var(--vignette) center / 30px 30px no-repeat;
+  mask: var(--vignette) center / 30px 30px no-repeat;
+}
+.rubriques-fiche .icone[data-rubrique="possessions"] { --vignette: url(../ornements/vignettes.svg#possessions); }
+.rubriques-fiche .icone[data-rubrique="cultes"] { --vignette: url(../ornements/vignettes.svg#cultes); }
+.rubriques-fiche .icone[data-rubrique="aventure"] { --vignette: url(../ornements/vignettes.svg#aventure); }
+.rubriques-fiche .icone[data-rubrique="combats"] { --vignette: url(../ornements/vignettes.svg#combats); }
+.rubriques-fiche .icone[data-rubrique="codes"] { --vignette: url(../ornements/vignettes.svg#codes); }
+.rubriques-fiche .icone[data-rubrique="biens"] { --vignette: url(../ornements/vignettes.svg#biens); }
+.rubriques-fiche .libelle {
+  max-width: 100%;
+  overflow: hidden;
+  font: 400 13px/1.1 var(--police-texte);
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+#ecran:has(> .rubriques-fiche) .barre-des { bottom: calc(var(--haut-barre) + 20px + env(safe-area-inset-bottom, 0px)); }
+#ecran:has(> .rubriques-fiche) .marge-des { height: calc(168px + var(--haut-barre)); }
+@media (max-width: 520px) {
+  #ecran:has(> .rubriques-fiche) .barre-des { bottom: calc(var(--haut-barre) + 14px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (max-width: 400px) {
+  .rubriques-fiche { gap: 0; padding-inline: max(2px, env(safe-area-inset-right, 0px)) max(2px, env(safe-area-inset-left, 0px)); }
+  .rubriques-fiche a { padding-inline: 0; }
+  .rubriques-fiche .libelle { font-size: 12px; letter-spacing: 0; }
+}
+@media (min-width: 600px) {
+  :root { --haut-barre: 72px; }
+  .rubriques-fiche a { min-height: 62px; gap: 4px; }
+  .rubriques-fiche .icone { width: 34px; height: 34px; -webkit-mask-size: 34px 34px; mask-size: 34px 34px; }
+  .rubriques-fiche .libelle { font-size: 15px; }
 }

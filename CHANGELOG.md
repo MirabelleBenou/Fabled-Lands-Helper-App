@@ -3,6 +3,14 @@
 *Une entrée par version, la plus récente en tête ; sous chaque entrée, les fichiers touchés, en sous-puces à deux
 espaces de retrait.*
 
+## v1.2 — 2026-11-27
+
+- Les sept rubriques de la fiche passent dans une barre fixée en bas de l'écran, sur une seule ligne quelle que soit la largeur : la vignette de chaque rubrique au-dessus d'un libellé court, la rubrique ouverte encadrée. Le bouton-dé et le dernier jet remontent au-dessus de la barre.
+  - `css/app.css` : les deux blocs de retour à la ligne des rubriques retirés, bloc « la barre des rubriques » ajouté en fin de feuille
+  - `js/feuille.js` : `RUBRIQUES` porte le libellé court de chaque rubrique ; le `<nav>` des rubriques devient la barre (vignette, libellé, titre)
+  - `i18n/fr.json`, `i18n/en.json` : sept clés neuves (les libellés courts)
+  - `js/version.js` : `v1.2`
+
 ## v1.1 — 2026-11-27
 
 - Les pré-tirés prennent leur portrait et leur histoire, reproduits avec l'autorisation de l'éditeur : la miniature du portrait sur chaque carte de la création, le portrait et l'histoire du personnage choisi sous le bouton « Créer », et un bloc « Portrait et histoire » dans les Statistiques d'un personnage créé depuis un pré-tiré. La page « Droits et sources » et le README le disent.

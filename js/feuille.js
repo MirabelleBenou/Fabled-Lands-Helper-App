@@ -92,17 +92,18 @@ const ABR_COMPETENCE = {
   exploration: () => t('abr.exploration'),
   adresse: () => t('abr.adresse'),
 };
+// Lot v1.2 — chaque rubrique : son code, son nom long et son libellé court (celui de la barre fixée en bas de la fiche).
 const RUBRIQUES = [
-  ['statistiques', () => t('feuille.statistiques')],
-  ['possessions', () => t('feuille.possessions')],
-  ['cultes', () => t('feuille.cultes')],
+  ['statistiques', () => t('feuille.statistiques'), () => t('feuille.court.statistiques')],
+  ['possessions', () => t('feuille.possessions'), () => t('feuille.court.possessions')],
+  ['cultes', () => t('feuille.cultes'), () => t('feuille.court.cultes')],
   // Lot v0.6 — le journal.
-  ['aventure', () => t('feuille.aventure')],
-  ['combats', () => t('feuille.combats')],
+  ['aventure', () => t('feuille.aventure'), () => t('feuille.court.aventure')],
+  ['combats', () => t('feuille.combats'), () => t('feuille.court.combats')],
   // Lot v0.7 — les codes et les cases de section.
-  ['codes', () => t('feuille.codes')],
+  ['codes', () => t('feuille.codes'), () => t('feuille.court.codes')],
   // Lot v0.8 — les biens.
-  ['biens', () => t('feuille.biens')],
+  ['biens', () => t('feuille.biens'), () => t('feuille.court.biens')],
 ];
 const DEPLIABLES = [...COMPETENCES, 'defense', 'endurance'];
 // Lot v0.4 — le nom d'une cible de bonus : la compétence, ou la Défense.
@@ -1435,8 +1436,10 @@ export async function vueFiche(contexte, route) {
   const racine = `#/perso/${encodeURIComponent(p.id)}`;
   const ligne = el('p', { classe: 'ligne', texte: ligneProfession(p) });
   if (p.pretire !== null) ligne.append(' · ', lienExterne('lien', 'fiche-alkonost', t('pretire.lire_fiche')));
-  const onglets = el('nav', { classe: 'sous-onglets rubriques-fiche', 'aria-label': t('feuille.rubriques') }, ...RUBRIQUES.map(([code, texte]) => {
-    const lien = el('a', { test: 'sous-onglet', href: `${racine}/${code}`, texte: texte() });
+  // Lot v1.2 — la barre des rubriques, fixée en bas de l'écran : la vignette au-dessus du libellé court.
+  const onglets = el('nav', { classe: 'rubriques-fiche', test: 'barre-rubriques', 'aria-label': t('feuille.rubriques') }, ...RUBRIQUES.map(([code, texte, court]) => {
+    const lien = el('a', { test: 'sous-onglet', href: `${racine}/${code}`, title: texte() },
+      el('span', { classe: 'icone', 'data-rubrique': code, 'aria-hidden': 'true' }), el('span', { classe: 'libelle', texte: court() }));
     if (code === route.rubrique) lien.setAttribute('aria-current', 'page');
     return lien;
   }));
