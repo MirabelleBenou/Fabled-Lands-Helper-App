@@ -526,7 +526,9 @@ function blocFichePubliee(p) {
   return [el('section', { classe: 'bloc', test: 'fiche-publiee' },
     el('h2', { classe: 'rubrique', texte: t('pretire.fiche_titre') }),
     recitPretire(p.pretire, p.nom, { classe: 'recit', test: 'recit-fiche' },
-      el('p', { classe: 'legende recit-source', texte: t('pretire.fiche_source') })))];
+      el('p', { classe: 'legende recit-source', texte: t('pretire.fiche_source') }),
+      // Lot v1.3 — le lien vers la fiche publiée, en bas du récit (il quitte l'en-tête de la fiche).
+      el('p', { classe: 'recit-lien' }, lienExterne('lien', 'fiche-alkonost', t('pretire.lire_fiche')))))];
 }
 
 function rubriqueStatistiques(contexte, p, base, deplie) {
@@ -1435,7 +1437,6 @@ export async function vueFiche(contexte, route) {
   }
   const racine = `#/perso/${encodeURIComponent(p.id)}`;
   const ligne = el('p', { classe: 'ligne', texte: ligneProfession(p) });
-  if (p.pretire !== null) ligne.append(' · ', lienExterne('lien', 'fiche-alkonost', t('pretire.lire_fiche')));
   // Lot v1.2 — la barre des rubriques, fixée en bas de l'écran : la vignette au-dessus du libellé court.
   const onglets = el('nav', { classe: 'rubriques-fiche', test: 'barre-rubriques', 'aria-label': t('feuille.rubriques') }, ...RUBRIQUES.map(([code, texte, court]) => {
     const lien = el('a', { test: 'sous-onglet', href: `${racine}/${code}`, title: texte() },
@@ -1456,7 +1457,10 @@ export async function vueFiche(contexte, route) {
   }
   // Lot v0.10 — l'initiale du nom en lettrine : la première unité (un point de code), puis le reste en texte.
   const [initiale = '', ...suite] = Array.from(p.nom);
-  return [el('h1', { test: 'nom' }, el('span', { classe: 'lettrine', texte: initiale }), ...(suite.length ? [suite.join('')] : [])), ligne, onglets,
+  // Lot v1.3 — l'en-tête resserré : le nom puis la ligne de profession dans une colonne, à côté de la lettrine (le lien de la fiche publiée est passé dans les Statistiques).
+  const entete = el('div', { classe: 'entete-fiche', test: 'entete-fiche' },
+    el('h1', { test: 'nom' }, el('span', { classe: 'lettrine', texte: initiale }), ...(suite.length ? [suite.join('')] : [])), ligne);
+  return [entete, onglets,
     // Lot v0.11 — la vignette de la rubrique, en tête de son contenu.
     el('div', { classe: 'vignette', 'data-rubrique': route.rubrique, 'aria-hidden': 'true' }), ...contenu,
     el('div', { classe: 'marge-des', 'aria-hidden': 'true' }), await barreDes()];

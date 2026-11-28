@@ -3,6 +3,16 @@
 *Une entrée par version, la plus récente en tête ; sous chaque entrée, les fichiers touchés, en sous-puces à deux
 espaces de retrait.*
 
+## v1.3 — 2026-11-28
+
+- L'en-tête de la fiche se resserre : la lettrine descend sur deux lignes, le nom puis la profession et le niveau se rangent à côté d'elle. Le lien vers la fiche publiée d'un pré-tiré passe en bas du bloc « Portrait et histoire », dans les Statistiques. Le menu du haut tient sur une ligne : « Réglages » devient une roue dentée.
+  - `css/app.css` : blocs « Lot v1.3 » ajoutés en fin de feuille (en-tête de la fiche, menu du haut sur une ligne, requête étroite).
+  - `ornements/vignettes.svg` : une vue `reglages` et son dessin (la roue).
+  - `index.html` : le lien des Réglages devient une roue (texte lu par les lecteurs d'écran).
+  - `js/feuille.js` : `vueFiche` (colonne d'en-tête, lien retiré de la ligne de profession) et `blocFichePubliee` (lien en bas du récit).
+  - `js/version.js` : `v1.3`.
+  - `CHANGELOG.md` : cette entrée.
+
 ## v1.2 — 2026-11-27
 
 - Les sept rubriques de la fiche passent dans une barre fixée en bas de l'écran, sur une seule ligne quelle que soit la largeur : la vignette de chaque rubrique au-dessus d'un libellé court, la rubrique ouverte encadrée. Le bouton-dé et le dernier jet remontent au-dessus de la barre.

@@ -925,3 +925,54 @@ input:disabled, .bouton:disabled { opacity: .5; cursor: default; }
   .rubriques-fiche .icone { width: 34px; height: 34px; -webkit-mask-size: 34px 34px; mask-size: 34px 34px; }
   .rubriques-fiche .libelle { font-size: 15px; }
 }
+
+/* Lot v1.3 — l'en-tête de la fiche : la lettrine descend sur deux lignes ; le nom puis la ligne de profession se rangent
+   dans une colonne à côté d'elle, dans la hauteur de son cadre. Le lien vers la fiche publiée passe sous « Portrait et
+   histoire ». */
+.entete-fiche {
+  --corps-nom: clamp(30px, 6vw, 44px);
+  --cote-lettrine: calc(1.1 * var(--corps-nom) + 28px);
+  position: relative;
+  min-height: var(--cote-lettrine);
+  margin: 0 0 14px;
+  padding-left: calc(var(--cote-lettrine) + 14px);
+}
+.entete-fiche h1 { margin: 0; padding-top: 1px; }
+.entete-fiche .lettrine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--cote-lettrine);
+  height: var(--cote-lettrine);
+  margin: 0;
+  padding-top: .06em;
+  font-size: calc(var(--cote-lettrine) * .66);
+  vertical-align: baseline;
+}
+.entete-fiche .ligne { margin: 0; line-height: 1.5; text-wrap: pretty; }
+.recit-lien { margin: 2px 0 0; }
+
+/* Lot v1.3 — le menu du haut sur une seule ligne : « Réglages » devient une roue dentée (vignettes.svg#reglages), poussée
+   au bout de la ligne, son nom gardé pour les lecteurs d'écran. */
+.onglets { flex-wrap: nowrap; gap: 0 20px; }
+.onglets a { white-space: nowrap; }
+.onglets .onglet-roue { order: 3; margin-left: auto; justify-content: center; min-width: 44px; }
+.onglets .roue {
+  width: 30px;
+  height: 30px;
+  background: currentColor;
+  -webkit-mask: url(../ornements/vignettes.svg#reglages) center / 30px 30px no-repeat;
+  mask: url(../ornements/vignettes.svg#reglages) center / 30px 30px no-repeat;
+}
+.texte-cache {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 400px) {
+  .onglets { gap: 0 14px; }
+  .onglets a { font-size: 16px; }
+}
