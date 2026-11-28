@@ -117,7 +117,8 @@ L'écran d'accueil de l'application rappelle ces gestes selon votre navigateur.
 > créer des raccourcis sur l'écran d'accueil, puis recommencez.
 
 **Les mises à jour** arrivent d'elles-mêmes : quand une nouvelle version est prête, un bandeau propose de
-**Recharger**. Vous pouvez aussi **Vérifier les mises à jour** depuis **Réglages › Application**.
+**Recharger**. Vous pouvez aussi **Vérifier les mises à jour** depuis **Réglages › Application** (la roue dentée, en
+haut à droite).
 
 ---
 
